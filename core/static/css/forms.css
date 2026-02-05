@@ -1,0 +1,28 @@
+/* Estilos específicos para páginas de formulário */
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  max-width: 600px;
+  width: 100%;
+}
+
+header h1 {
+  font-size: 2em;
+}
+
+.back-link {
+  margin-top: 15px;
+}
+
+form {
+  padding: 40px;
+}
+
+textarea {
+  min-height: 150px;
+}

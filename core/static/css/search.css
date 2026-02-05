@@ -1,0 +1,74 @@
+/* Estilos específicos da página de busca */
+
+.query-info {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+  font-size: 1.1em;
+}
+
+.back-link {
+  margin-top: 15px;
+}
+
+.results {
+  padding: 30px;
+}
+
+.result-item {
+  background: white;
+  border: 2px solid #f0f0f0;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 20px;
+  transition: all 0.3s;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.result-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border-color: #667eea;
+}
+
+.result-item a {
+  text-decoration: none;
+  color: #667eea;
+  font-size: 1.6em;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.result-item a:hover {
+  color: #764ba2;
+}
+
+.result-meta {
+  color: #999;
+  font-size: 0.9em;
+  margin-top: 10px;
+}
+
+.empty-results {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-results svg {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 20px;
+  opacity: 0.3;
+}
+
+.empty-results h2 {
+  color: #999;
+  font-size: 1.5em;
+  margin-bottom: 10px;
+}
+
+.empty-results p {
+  color: #bbb;
+}

@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Novo Autor - Meu Blog</title>
+    <link rel="stylesheet" href="{% static 'css/style_global.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>👤 Novo Autor</h1>
+        <a href="{% url 'index' %}" class="back-link">← Voltar</a>
+      </header>
+
+      <form method="post">
+        {% csrf_token %} {{ form.as_p }}
+        <button type="submit">💾 Salvar Autor</button>
+      </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ post.titulo }} - Meu Blog</title>
+    <link rel="stylesheet" href="{% static 'css/style_global.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/detalhes_post.css' %}" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <a href="{% url 'index' %}" class="back-link">← Voltar para a lista</a>
+        <h1>{{ post.titulo }}</h1>
+        <div class="meta">
+          <div class="meta-item">👤 <strong>{{ post.autor.nome }}</strong></div>
+          <div class="meta-item">
+            📅 {{ post.data_publicacao|date:"d/m/Y \à\s H:i" }}
+          </div>
+        </div>
+
+        <!-- Botões de Editar e Apagar -->
+        <div class="action-buttons">
+          <a href="{% url 'editar_post' post.id %}" class="btn-edit"
+            >✏️ Editar</a
+          >
+          <a href="{% url 'apagar_post' post.id %}" class="btn-delete"
+            >🗑️ Apagar</a
+          >
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="post-content">{{ post.conteudo|linebreaks }}</div>
+
+        <div class="categories-section">
+          <h3>🏷️ Categorias</h3>
+          <ul class="categories-list">
+            {% for categoria in post.categoria.all %}
+            <li class="category-tag">{{ categoria.nome }}</li>
+            {% empty %}
+            <li class="no-categories">Sem categorias</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

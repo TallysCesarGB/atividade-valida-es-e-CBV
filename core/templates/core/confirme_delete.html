@@ -1,0 +1,128 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Confirmar Exclusão - Meu Blog</title>
+    <link rel="stylesheet" href="{% static 'css/style_global.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}" />
+    <style>
+      .warning-box {
+        background: #fff3cd;
+        border: 2px solid #ffc107;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        color: #856404;
+      }
+
+      .warning-box h3 {
+        color: #856404;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .post-info {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+        color: #333;
+      }
+
+      .post-info strong {
+        color: #667eea;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .btn-cancel {
+        flex: 1;
+        padding: 15px;
+        background: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        text-align: center;
+        display: inline-block;
+      }
+
+      .btn-cancel:hover {
+        background: #5a6268;
+        transform: translateY(-2px);
+      }
+
+      .btn-confirm {
+        flex: 1;
+        padding: 15px;
+        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .btn-confirm:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>⚠️ Confirmar Exclusão</h1>
+        <a href="{% url 'detalhe_post' post.id %}" class="back-link"
+          >← Cancelar</a
+        >
+      </header>
+
+      <form method="post" style="padding: 40px">
+        {% csrf_token %}
+
+        <div class="warning-box">
+          <h3>⚠️ Atenção!</h3>
+          <p>
+            Você está prestes a excluir este post permanentemente. Esta ação não
+            pode ser desfeita.
+          </p>
+        </div>
+
+        <div class="post-info">
+          <p><strong>Título:</strong> {{ post.titulo }}</p>
+          <p><strong>Autor:</strong> {{ post.autor.nome }}</p>
+          <p>
+            <strong>Data:</strong> {{ post.data_publicacao|date:"d/m/Y \à\s H:i"
+            }}
+          </p>
+        </div>
+
+        <p style="text-align: center; color: #666; margin: 20px 0">
+          Tem certeza que deseja excluir este post?
+        </p>
+
+        <div class="button-group">
+          <a href="{% url 'detalhe_post' post.id %}" class="btn-cancel">
+            ← Cancelar
+          </a>
+          <button type="submit" class="btn-confirm">🗑️ Sim, Excluir</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
