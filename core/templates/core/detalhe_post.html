@@ -20,7 +20,8 @@
           </div>
         </div>
 
-        <!-- Botões de Editar e Apagar -->
+        <!-- Botões de Editar e Apagar - apenas para usuários autenticados -->
+        {% if perms.core.change_post %}
         <div class="action-buttons">
           <a href="{% url 'editar_post' post.id %}" class="btn-edit"
             >✏️ Editar</a
@@ -29,6 +30,7 @@
             >🗑️ Apagar</a
           >
         </div>
+        {% endif %}
       </header>
 
       <div class="content">

@@ -4,6 +4,9 @@ from django.urls import reverse_lazy
 from core.forms import AutorForm
 from .models import Autor, Post
 from .forms import PostForm
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.contrib import messages
 from django.views.generic import (
     ListView,
     DetailView,
@@ -24,29 +27,43 @@ class PostListView(ListView):
     model = Post
     template_name = 'core/index.html'
     context_object_name = 'posts'
-    queryset = Post.objects.filter(status='publicado').order_by('-data_publicacao')[:5]
+    queryset = Post.objects.filter(status='publicado').order_by('-data_publicacao')
+    paginate_by = 5
 
 class PostDetailView(DetailView):
     model = Post
     template_name = 'core/detalhe_post.html'
     context_object_name = 'post'
 
-class PostCreateView(CreateView):
+class PostCreateView(LoginRequiredMixin, CreateView):
     model = Post
     form_class = PostForm
     template_name = 'core/form_post.html'
     success_url = reverse_lazy('index')
     
-class PostUpdateView(UpdateView):
+    def form_valid(self, form):
+        reponse = super().form_valid(form)
+        messages.success(self.request, 'Post criado com sucesso!')
+        return reponse
+    
+class PostUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
     model = Post
     form_class = PostForm
     template_name = 'core/form_post.html'
     success_url = reverse_lazy('index')
+    permission_required = 'core.change_post'
     
-class PostDeleteView(DeleteView):
+class PostDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
     model = Post
     template_name = 'core/confirme_delete.html'
     success_url = reverse_lazy('index')
+    permission_required = 'core.delete_post'
+    
+
+class RegistroView(CreateView):
+    form_class = UserCreationForm
+    template_name = 'core/logup.html'
+    success_url = reverse_lazy('login')
 
 def search(request):
     query = request.GET.get('q', '')
